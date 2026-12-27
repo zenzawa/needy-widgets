@@ -11,7 +11,8 @@ export default function Main() {
       class="Main"
       defaultWidth={450}
       defaultHeight={550}
-      iconName="gjs"
+      iconName="io.Astal.SNS"
+      onCloseRequest={() => app.quit()}
     >
       <Media />
     </Gtk.Window>

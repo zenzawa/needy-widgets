@@ -37,6 +37,19 @@ run `nix build`
 then `./result/bin/my-shell`
 
 
+## install every widget from a system flake
+
+```nix
+inputs.needy-widgets.url = "github:zenzawa/needy-widgets";
+```
+
+```nix
+environment.systemPackages = [
+  inputs.needy-widgets.packages.${pkgs.system}.default
+];
+```
+
+
 # About widgets
 
 ## Ame

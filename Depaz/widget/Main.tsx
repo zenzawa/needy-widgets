@@ -11,7 +11,8 @@ export default function Main() {
       defaultWidth={185}
       defaultHeight={240}
       title="Depaz"
-      iconName="needy-widget"
+      iconName="io.Astal.Depaz"
+      onCloseRequest={() => app.quit()}
     >
       <Kusuri />
     </Gtk.Window>

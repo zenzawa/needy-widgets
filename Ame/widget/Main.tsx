@@ -2,6 +2,7 @@ import { interval, Timer, timeout } from "ags/time"
 import { Gdk, Gtk } from "ags/gtk4"
 import { createState } from "ags"
 import Gio from "gi://Gio"
+import app from "ags/gtk4/app"
 import GLib from "gi://GLib"
 
 function playAudio(audio: string) {
@@ -397,8 +398,9 @@ export default function Main() {
       defaultWidth={500}
       defaultHeight={375.09}
       title="Webcam"
-      iconName="gjs"
+      iconName="io.Astal.Ame"
       class="Main"
+      onCloseRequest={() => app.quit()}
     >
       <Gtk.Button
         onClicked={startStreaming}
