@@ -107,7 +107,7 @@
             sns = mkWidget {
               name = "sns";
               id = "SNS";
-              title = "Social Media";
+              title = "SNS";
               src = ./SNS;
               icon = "assets/Tweets/0.png";
             };

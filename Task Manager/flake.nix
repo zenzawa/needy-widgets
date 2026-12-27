@@ -25,7 +25,7 @@
           default = pkgs.stdenv.mkDerivation {
             pname = "pc-status";
             version = "0.1.0";
-            src = ./.;
+            src = builtins.path { path = ./.; name = "pc-status-src"; };
 
             nativeBuildInputs = with pkgs; [
               wrapGAppsHook4
