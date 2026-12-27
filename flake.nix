@@ -93,7 +93,7 @@
             ame = mkWidget {
               name = "ame";
               id = "Ame";
-              title = "Webcam";
+              title = "webcam";
               src = ./Ame;
               icon = "assets/animations/ame/happy/0.png";
             };

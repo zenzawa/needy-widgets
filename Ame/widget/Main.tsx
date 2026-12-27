@@ -397,7 +397,7 @@ export default function Main() {
       visible
       defaultWidth={500}
       defaultHeight={375.09}
-      title="Webcam"
+      title="webcam"
       iconName="io.Astal.Ame"
       class="Main"
       onCloseRequest={() => app.quit()}

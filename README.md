@@ -8,12 +8,12 @@ Demo: https://www.reddit.com/r/unixporn/comments/1ubpkto/kde_needy_streamer_over
 
 | Launcher name | Folder | Command | Flake package |
 |---|---|---|---|
-| Webcam | `Ame` | `ame` | `ame` |
+| webcam | `Ame` | `ame` | `ame` |
 | Depaz | `Depaz` | `depaz` | `depaz` |
 | SNS | `SNS` | `sns` | `sns` |
 | Task Manager | `Task Manager` | `pc-status` | `task-manager` |
 
-- **Webcam:** shows Ame/KAngel animations that switch every 15 seconds. Click to transform between the two.
+- **webcam:** shows Ame/KAngel animations that switch every 15 seconds. Click to transform between the two.
 - **Depaz:** click to take a pill. The click after the last pill refills the sheet.
 - **SNS:** shows a new image every 2 minutes. Click for the next one.
 - **Task Manager:** shows uptime, CPU, RAM and temperature with 60-second graphs. The window is resizable and uses your GTK font.
@@ -71,7 +71,7 @@ nix build            # all widgets, in ./result/bin
 nix build .#sns      # one widget
 ```
 
-To run Webcam, Depaz or SNS straight from source:
+To run webcam, Depaz or SNS straight from source:
 
 ```sh
 cd Ame
