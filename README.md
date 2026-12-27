@@ -1,47 +1,38 @@
-# Installation
+# needy-widgets
 
-Install ags for your distro - https://aylur.github.io/ags/guide/install.html
+Needy Streamer Overload inspired desktop widgets, built with [AGS](https://aylur.github.io/ags/).
 
-clone the repository
+Demo: https://www.reddit.com/r/unixporn/comments/1ubpkto/kde_needy_streamer_overload_inspired_rice/
 
-```
-git clone https://github.com/zenzawa/needy-widgets.git
-```
+## Widgets
 
-cd into the respective widget directory
+| Launcher name | Folder | Command | Flake package |
+|---|---|---|---|
+| Webcam | `Ame` | `ame` | `ame` |
+| Depaz | `Depaz` | `depaz` | `depaz` |
+| SNS | `SNS` | `sns` | `sns` |
+| Task Manager | `Task Manager` | `pc-status` | `task-manager` |
 
-run `ags run app.ts`
+- **Webcam:** shows Ame/KAngel animations that switch every 15 seconds. Click to transform between the two.
+- **Depaz:** click to take a pill. The click after the last pill refills the sheet.
+- **SNS:** shows a new image every 2 minutes. Click for the next one.
+- **Task Manager:** shows uptime, CPU, RAM and temperature with 60-second graphs. The window is resizable and uses your GTK font.
 
-bundle the widget using `ags bundle app.ts my-shell`
+## Install on NixOS
 
-then execute it using `./my-shell`
-
-## for nixos
-
-clone the repository
-
-```
-git clone https://github.com/zenzawa/needy-widgets.git
-```
-
-cd into the respective widget directory
-
-run `nix develop`
-
-then `ags run app.ts`
-
-to build
-
-run `nix build`
-
-then `./result/bin/my-shell`
-
-
-## install every widget from a system flake
+Add the input to your system flake:
 
 ```nix
 inputs.needy-widgets.url = "github:zenzawa/needy-widgets";
 ```
+
+Pass `inputs` to your modules:
+
+```nix
+specialArgs = { inherit inputs; };
+```
+
+Then in `configuration.nix`, with `inputs` in the module arguments:
 
 ```nix
 environment.systemPackages = [
@@ -49,26 +40,47 @@ environment.systemPackages = [
 ];
 ```
 
+Replace `default` with a flake package from the table to install just one widget.
 
-# About widgets
+Rebuild:
 
-## Ame
+```sh
+sudo nixos-rebuild switch --flake /etc/nixos#HOSTNAME
+```
 
-- It displays ame/kAngel animations. 
-- The animations switch every 15 seconds.
-- Click on the widget to switch between ame and kAngel
+To update later, run this in your system flake's folder, then rebuild:
 
-## Depaz
+```sh
+nix flake update needy-widgets
+```
 
-- click on the widget to consume meds
+## Try without installing
 
-## SNS
+```sh
+nix run github:zenzawa/needy-widgets#ame
+```
 
-- shows ame/kAngel images
-- changes the images every 2 mins
-- click on the widget to change the image
+Swap `ame` for `depaz`, `sns` or `task-manager`.
 
+## Development
 
-# Demo 
+```sh
+git clone https://github.com/zenzawa/needy-widgets.git
+cd needy-widgets
+nix build            # all widgets, in ./result/bin
+nix build .#sns      # one widget
+```
 
-https://www.reddit.com/r/unixporn/comments/1ubpkto/kde_needy_streamer_overload_inspired_rice/
+To run Webcam, Depaz or SNS straight from source:
+
+```sh
+cd Ame
+nix develop
+ags run app.ts
+```
+
+Sounds need `paplay` on your `PATH` when running from source.
+
+## Other distros
+
+[Install AGS](https://aylur.github.io/ags/guide/install.html), then run `ags run app.ts` inside `Ame`, `Depaz` or `SNS`.
