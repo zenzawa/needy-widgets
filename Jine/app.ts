@@ -194,7 +194,7 @@ function main() {
       row.append(face);
     }
     const bubble = new Gtk.Box({
-      css_classes: [sticker ? "sticker" : "bubble"],
+      css_classes: sticker ? ["sticker"] : mine ? ["bubble", "mine"] : ["bubble"],
       valign: Gtk.Align.START,
     });
     bubble.append(child);
@@ -449,6 +449,7 @@ app.start({
     .chat { background: url("file://${asset("jine_bg.jpg")}") repeat; }
     .log { padding: 12px; }
     .bubble { background: #cde6fd; padding: 8px 12px; border-radius: 6px; }
+    .bubble.mine { background: #49ee4d; }
     .panel { background: #cc99dd; padding: 8px; }
     .bar { background: #cde6fd; padding: 4px; border-bottom: 1px solid #3a1fc4; font-size: 20px; }
     .day { background: #cdd0fd; border-radius: 8px; padding: 6px 12px; font-weight: bold; }
