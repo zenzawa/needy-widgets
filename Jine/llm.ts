@@ -1,7 +1,7 @@
 import GLib from "gi://GLib";
 import Soup from "gi://Soup?version=3.0";
 import { STICKERS, EMOJI } from "./emoji";
-import file from "./config";
+import defaults, { Config } from "./config";
 
 export type Msg = {
   role: string;
@@ -12,7 +12,30 @@ export type Msg = {
   tool_call_id?: string;
 };
 
+declare const ESBUILD: string;
+
+// ~/.config/Jine/config.ts overrides the built-in config.ts, key by key.
+// GJS can't run TypeScript, so esbuild compiles it first.
+function userConfig(): Config {
+  const path = `${GLib.get_user_config_dir()}/Jine/config.ts`;
+  if (!GLib.file_test(path, GLib.FileTest.EXISTS)) return {};
+  const [, out, err, status] = GLib.spawn_sync(
+    null,
+    [ESBUILD, path, "--bundle", "--format=cjs", "--log-level=error"],
+    null,
+    GLib.SpawnFlags.DEFAULT,
+    null,
+  );
+  const decode = (b: Uint8Array | null) => new TextDecoder().decode(b!);
+  if (status !== 0) throw new Error(`config.ts: ${decode(err)}`);
+  const module: { exports: any } = { exports: {} };
+  new Function("module", "exports", decode(out))(module, module.exports);
+  if (!module.exports.default) throw new Error("config.ts needs an export default");
+  return module.exports.default;
+}
+
 function config() {
+  const file: Config = { ...defaults, ...userConfig() };
   return {
     baseUrl:
       GLib.getenv("OPENAI_BASE_URL") ??

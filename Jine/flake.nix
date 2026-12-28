@@ -43,7 +43,7 @@
             cp -r assets $out/share/
             install -Dm644 assets/icon.png $out/share/icons/hicolor/256x256/apps/io.Astal.jine.png
             install -Dm644 ${desktopItem} $out/share/applications/io.Astal.jine.desktop
-            ags bundle app.ts $out/bin/jine -d "SRC='$out/share'"
+            ags bundle app.ts $out/bin/jine -d "SRC='$out/share'" -d "ESBUILD='${pkgs.esbuild}/bin/esbuild'"
             runHook postInstall
           '';
           meta.mainProgram = "jine";

@@ -23,6 +23,10 @@
       taskManager = (import (./. + "/Task Manager/flake.nix")).outputs {
         inherit self nixpkgs ags astal;
       };
+      # same for Jine
+      jine = (import ./Jine/flake.nix).outputs {
+        inherit self nixpkgs ags astal;
+      };
     in
     {
       packages = forAll (system:
@@ -112,6 +116,7 @@
               icon = "assets/Tweets/0.png";
             };
             task-manager = taskManager.packages.${system}.default;
+            jine = jine.packages.${system}.default;
           };
         in
         widgets // {
