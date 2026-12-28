@@ -424,14 +424,21 @@ function main() {
     `${SRC}/icons`,
   );
 
-  new Gtk.ApplicationWindow({
+  const win = new Gtk.ApplicationWindow({
     application: app,
     title: "JINE",
     icon_name: "io.Astal.jine",
     default_width: 720,
     default_height: 800,
     child: root,
-  }).present();
+  });
+  // AGS apps keep running without a window, and a new launch would only reach
+  // that hidden process, so quit when the window closes
+  win.connect("close-request", () => {
+    app.quit();
+    return false;
+  });
+  win.present();
 }
 
 app.start({
