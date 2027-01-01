@@ -37,6 +37,10 @@ Keys you leave out keep their built-in values, and edits apply from your next me
 
 Chat history is saved in `~/.local/state/jine/history.json`. The **clear** button erases it.
 
+### Ame Lora for gemma 
+
+https://drive.google.com/drive/folders/19B8Of0OnjKdekatdNp8VvPhmT8rBF3wu?usp=sharing
+
 ## Install on NixOS
 
 Add the input to your system flake:
